@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { RootState } from "@/redux/store";
+import { RootState } from "./redux/store";
 import { addTask, deleteTask, updateTaskState } from "./redux/taskSlice";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
