@@ -4,7 +4,13 @@ import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "@/redux/store";
 import { addTask, deleteTask, updateTaskState } from "./redux/taskSlice";
 import Navbar from "./components/Navbar";
-import Footer from './components/Footer';
+import Footer from "./components/Footer";
+
+interface TaskItem {
+  id: string;
+  title: string;
+  state: string;
+}
 
 export default function Home() {
   const [taskTitle, setTaskTitle] = useState("");
@@ -45,7 +51,7 @@ export default function Home() {
           {tasks.length === 0 ? (
             <p className="text-slate-500 text-center py-10">No tasks found.</p>
           ) : (
-            tasks.map((task) => (
+            tasks.map((task: TaskItem) => (
               <div
                 key={task.id}
                 className="flex items-center justify-between p-4 rounded-xl bg-white border border-slate-300 shadow-sm"
